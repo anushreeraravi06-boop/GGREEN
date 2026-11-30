@@ -1,0 +1,12 @@
+{
+  "name": "GreenGrocer",
+  "short_name": "GreenGrocer",
+  "description": "Every Shop Deserves Intelligence",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbfaf6",
+  "theme_color": "#789477",
+  "orientation": "portrait",
+  "icons": []
+}
