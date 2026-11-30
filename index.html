@@ -1,0 +1,312 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GreenGrocer | Every Shop Deserves Intelligence</title>
+<style>
+:root{--green:#456b58;--green2:#6f927b;--pale:#edf4ed;--pink:#f6e4e8;--ink:#26372e;--muted:#77847b;--white:#fff;--line:#e4ebe5;--red:#c44d55;--gold:#d7ae69;--shadow:0 12px 35px #304b3810}
+*{box-sizing:border-box}
+body{margin:0;background:#f7faf7;color:var(--ink);font:15px/1.5 Inter,system-ui,Arial,sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer;border:0}
+.shell{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#fff;border-right:1px solid var(--line);padding:25px 17px;display:flex;flex-direction:column;position:fixed;inset:0 auto 0 0;z-index:5}
+.brand{display:flex;gap:11px;align-items:center;padding:5px 9px 28px}
+.logo{width:43px;height:43px;border-radius:14px;background:var(--pale);display:grid;place-items:center;font-size:23px}
+.brand b{display:block;font-size:19px;color:var(--green)}
+.brand small{color:var(--muted);font-size:11px}
+.nav-label{padding:12px 11px 8px;color:#9aa69d;font-size:10px;font-weight:800;letter-spacing:1.5px}
+.nav{display:grid;gap:7px}
+.nav button{background:transparent;color:#65746a;text-align:left;padding:12px 13px;border-radius:12px;display:flex;align-items:center;gap:12px;font-weight:650}
+.nav button.active,.nav button:hover{background:var(--pale);color:var(--green)}
+.nav .ico{width:22px;font-size:18px;text-align:center}
+.side-bottom{margin-top:auto;background:var(--pink);padding:16px;border-radius:16px}
+.side-bottom b{font-size:13px}
+.side-bottom p{margin:5px 0 0;font-size:12px;color:#796b70}
+.main{margin-left:245px;width:calc(100% - 245px);padding:27px 34px 45px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:27px}
+.welcome small{color:var(--muted)}
+h1{font-size:25px;margin:2px 0;color:var(--ink)}
+.profile{display:flex;align-items:center;gap:10px}
+.avatar{width:39px;height:39px;border-radius:50%;background:var(--pink);display:grid;place-items:center;color:#8c5966;font-weight:800}
+.profile small{display:block;color:var(--muted);font-size:11px}
+.page{display:none}
+.page.active{display:block}
+.page-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+.page-head h2{margin:0;font-size:21px}
+.page-head p{margin:3px 0 0;color:var(--muted);font-size:13px}
+.btn{padding:10px 15px;border-radius:10px;background:var(--green);color:white;font-weight:650}
+.btn.light{background:var(--pale);color:var(--green)}
+.btn.pink{background:var(--pink);color:#865a66}
+.btn.danger{background:#fff0f0;color:var(--red)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:20px}
+.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+.stat .stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
+.stat .symbol{background:var(--pale);width:35px;height:35px;border-radius:11px;display:grid;place-items:center;font-size:17px}
+.stat strong{display:block;font-size:25px;margin-top:9px}
+.stat small{color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1.35fr 1fr;gap:17px}
+.panel h3{margin:0 0 13px;font-size:15px}
+.panel-sub{font-size:12px;color:var(--muted);margin-top:-9px;margin-bottom:14px}
+.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.quick button{padding:14px;text-align:left;border-radius:12px;background:#f7faf7;color:var(--green);font-weight:650}
+.quick button span{display:block;font-size:20px;margin-bottom:5px}
+.assistant{background:linear-gradient(120deg,#edf4ed,#f9eaf0);border:1px solid #e7e9df;border-radius:17px;padding:19px;margin-bottom:20px}
+.assistant-head{display:flex;justify-content:space-between;align-items:center}
+.assistant-head h3{margin:0;font-size:16px}
+.assistant-head small{color:var(--muted)}
+.chat-log{height:110px;overflow:auto;margin:12px 0;display:flex;flex-direction:column;gap:8px}
+.bubble{max-width:85%;padding:9px 12px;border-radius:12px;background:#fff;font-size:13px;align-self:flex-start;box-shadow:0 2px 7px #00000008}
+.bubble.user{align-self:flex-end;background:var(--green);color:white}
+.assistant-input{display:flex;gap:8px}
+.assistant-input input{flex:1;min-width:0;border:1px solid #dce6dd;border-radius:11px;padding:11px 13px;outline:none}
+.mic{width:44px;border-radius:11px;background:var(--pink);font-size:18px}
+.form-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:15px}
+.field label{display:block;font-size:11px;color:var(--muted);font-weight:700;margin-bottom:5px}
+.field input,.field select{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px;background:white;outline:none}
+.field input:focus,.field select:focus{border-color:var(--green2)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #edf1ed;font-size:12px}
+th{font-size:10px;text-transform:uppercase;letter-spacing:.7px;color:#8a978d;background:#fafcfa}
+td{color:#46564b}
+.pill{display:inline-block;padding:4px 8px;border-radius:20px;background:var(--pale);color:var(--green);font-size:10px;font-weight:750}
+.pill.low{background:#fff0e5;color:#ad6c35}
+.pill.out{background:#fff0f0;color:var(--red)}
+.empty{text-align:center;color:#94a097;padding:30px!important}
+.notice{padding:11px 13px;border-radius:10px;background:#fff7e9;color:#916c31;font-size:12px;margin:12px 0}
+.two-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.section-gap{margin-top:17px}
+.hidden{display:none!important}
+.login{position:fixed;inset:0;background:#f4f8f3;z-index:20;display:grid;place-items:center;padding:20px}
+.login-card{background:#fff;width:min(430px,100%);padding:30px;border-radius:22px;box-shadow:var(--shadow)}
+.login-brand{text-align:center;margin-bottom:22px}
+.login-brand .logo{margin:auto;width:58px;height:58px;font-size:29px}
+.login-brand h2{margin:10px 0 0;color:var(--green)}
+.login-brand p{color:var(--muted);font-size:12px;margin:3px}
+.login-card .field{margin:13px 0}
+.login-card .btn{width:100%;margin-top:8px}
+.error{color:var(--red);font-size:11px;min-height:16px}
+.toast{position:fixed;right:22px;bottom:22px;background:#26372e;color:white;padding:12px 17px;border-radius:12px;box-shadow:var(--shadow);z-index:30;font-size:13px;max-width:330px}
+.muted{color:var(--muted)}
+.forecast{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.forecast-item{background:#f7faf7;padding:12px;border-radius:11px;font-size:12px}
+.forecast-item b{display:block;font-size:14px;margin-bottom:3px}
+.mobile-head{display:none}
+@media(max-width:900px){.sidebar{width:205px}.main{margin-left:205px;width:calc(100% - 205px);padding:22px}.cards{grid-template-columns:repeat(2,1fr)}.form-row{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.sidebar{position:fixed;inset:auto 0 0;width:100%;height:67px;padding:6px 8px;border-right:0;border-top:1px solid var(--line);display:block}.brand,.nav-label,.side-bottom{display:none}.nav{display:grid;grid-template-columns:repeat(5,1fr);gap:2px}.nav button{padding:7px 2px;justify-content:center;flex-direction:column;gap:1px;font-size:9px}.nav .ico{font-size:18px}.main{margin:0;width:100%;padding:18px 14px 90px}.topbar{margin-bottom:19px}.topbar h1{font-size:21px}.profile>div:last-child{display:none}.grid2{grid-template-columns:1fr}.cards{gap:9px}.stat{padding:13px}.stat strong{font-size:21px}.form-row{grid-template-columns:repeat(2,1fr)}.page-head{align-items:flex-start}.assistant{padding:14px}.quick{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+
+<div class="login" id="login">
+<div class="login-card">
+<div class="login-brand">
+<div class="logo">🌿</div>
+<h2>GreenGrocer</h2>
+<p>Every Shop Deserves Intelligence</p>
+</div>
+<div class="field">
+<label>FULL NAME *</label>
+<input id="regName" placeholder="Enter your name" autocomplete="name">
+</div>
+<div class="field">
+<label>EMAIL (OPTIONAL)</label>
+<input id="regEmail" type="email" placeholder="you@example.com">
+</div>
+<div class="field">
+<label>MOBILE NUMBER *</label>
+<input id="regMobile" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" oninput="this.value=this.value.replace(/\D/g,'').slice(0,10)">
+</div>
+<div class="error" id="loginError"></div>
+<button class="btn" onclick="register()">Get Started →</button>
+<p class="muted" style="font-size:11px;text-align:center;margin:13px 0 0">No OTP required · Your shop, simply managed</p>
+</div>
+</div>
+
+<div class="shell">
+<aside class="sidebar">
+<div class="brand">
+<div class="logo">🌿</div>
+<div><b>GreenGrocer</b><small>Smart Shop Management</small></div>
+</div>
+<div class="nav-label">WORKSPACE</div>
+<nav class="nav">
+<button class="active" data-page="dashboard" onclick="go('dashboard',this)"><span class="ico">⌂</span><span>Dashboard</span></button>
+<button data-page="sales" onclick="go('sales',this)"><span class="ico">▤</span><span>Sales</span></button>
+<button data-page="stock" onclick="go('stock',this)"><span class="ico">▦</span><span>Stock</span></button>
+<button data-page="udhaar" onclick="go('udhaar',this)"><span class="ico">♧</span><span>Udhaar</span></button>
+<button data-page="reports" onclick="go('reports',this)"><span class="ico">▥</span><span>Reports</span></button>
+</nav>
+<div class="side-bottom">
+<b>🌱 Grow with confidence</b>
+<p>Keep your shop organised, one sale at a time.</p>
+</div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+<div class="welcome">
+<small id="todayLabel">YOUR SHOP OVERVIEW</small>
+<h1 id="greeting">Good day!</h1>
+</div>
+<div class="profile">
+<div class="avatar" id="avatar">G</div>
+<div><b id="profileName">Shop owner</b><small>Shop account</small></div>
+</div>
+</header>
+
+<section class="page active" id="page-dashboard">
+<div class="assistant">
+<div class="assistant-head">
+<div>
+<h3>✨ ShopAI Assistant</h3>
+<small>Speak or type a command to manage your shop</small>
+</div>
+<span class="pill">VOICE + TEXT</span>
+</div>
+<div class="chat-log" id="chatLog">
+<div class="bubble">Hi! Try “Open stock”, “Sell 2 rice for 120”, or “Show today's sales”.</div>
+</div>
+<div class="assistant-input">
+<input id="aiInput" placeholder="Type a command…" onkeydown="if(event.key==='Enter')sendAI()">
+<button class="btn" onclick="sendAI()">Send</button>
+<button class="mic" onclick="listenAI()" title="Speak">🎙️</button>
+</div>
+</div>
+
+<div class="cards">
+<div class="stat"><div class="stat-top"><span>Today's Sales</span><span class="symbol">₹</span></div><strong id="dashToday">₹0</strong><small id="dashSaleCount">0 transactions</small></div>
+<div class="stat"><div class="stat-top"><span>Products in Stock</span><span class="symbol">▦</span></div><strong id="dashProducts">0</strong><small>Different products</small></div>
+<div class="stat"><div class="stat-top"><span>Low Stock</span><span class="symbol">!</span></div><strong id="dashLow">0</strong><small>Need attention</small></div>
+<div class="stat"><div class="stat-top"><span>Customer Udhaar</span><span class="symbol">♧</span></div><strong id="dashCredit">₹0</strong><small>Outstanding amount</small></div>
+</div>
+
+<div class="grid2">
+<div class="panel">
+<h3>Recent Sales</h3>
+<p class="panel-sub">Your latest recorded transactions</p>
+<div class="table-wrap">
+<table><thead><tr><th>Product</th><th>Qty</th><th>Total</th><th>Time</th></tr></thead><tbody id="recentSales"></tbody></table>
+</div>
+</div>
+<div class="panel">
+<h3>Quick Actions</h3>
+<p class="panel-sub">Jump into your daily work</p>
+<div class="quick">
+<button onclick="go('sales')"><span>＋</span>Record a sale</button>
+<button onclick="go('stock')"><span>▦</span>Manage stock</button>
+<button onclick="go('udhaar')"><span>♧</span>Add customer credit</button>
+<button onclick="go('reports')"><span>▥</span>View reports</button>
+</div>
+</div>
+</div>
+</section>
+
+<section class="page" id="page-sales">
+<div class="page-head">
+<div><h2>Sales ledger</h2><p>Every sale updates your inventory automatically.</p></div>
+<button class="btn light" onclick="exportCSV('sales')">↓ Export</button>
+</div>
+<div class="panel">
+<h3>Record a sale</h3>
+<div class="notice">Stock is checked before saving. You cannot sell more than the available quantity.</div>
+<div class="form-row">
+<div class="field"><label>PRODUCT NAME</label><input id="saleProduct" list="productList" placeholder="Exact product name"><datalist id="productList"></datalist></div>
+<div class="field"><label>QUANTITY</label><input id="saleQty" type="number" min="1" step="1" placeholder="e.g. 2"></div>
+<div class="field"><label>TOTAL SELLING PRICE (₹)</label><input id="saleAmount" type="number" min="0.01" step="0.01" placeholder="e.g. 120"></div>
+<div class="field" style="display:flex;align-items:end"><button class="btn" style="width:100%" onclick="recordSale()">Save sale</button></div>
+</div>
+</div>
+<div class="panel section-gap">
+<div class="page-head">
+<div><h3>All transactions</h3><p class="panel-sub">Daily and monthly records are generated automatically.</p></div>
+<select id="salesFilter" onchange="renderSales()" style="border:1px solid var(--line);padding:9px;border-radius:9px"><option value="all">All time</option><option value="today">Today</option><option value="month">This month</option></select>
+</div>
+<div class="table-wrap">
+<table><thead><tr><th>Date & Time</th><th>Product</th><th>Quantity</th><th>Unit Price</th><th>Total</th></tr></thead><tbody id="salesTable"></tbody></table>
+</div>
+</div>
+</section>
+
+<section class="page" id="page-stock">
+<div class="page-head">
+<div><h2>Stock management</h2><p>Maintain accurate inventory and get practical stock forecasts.</p></div>
+<button class="btn light" onclick="exportCSV('stock')">↓ Export</button>
+</div>
+<div class="panel">
+<h3>Add or update stock</h3>
+<div class="form-row">
+<div class="field"><label>PRODUCT NAME</label><input id="stockName" placeholder="e.g. Rice"></div>
+<div class="field"><label>QUANTITY TO ADD</label><input id="stockQty" type="number" min="1" placeholder="e.g. 20"></div>
+<div class="field"><label>COST PER UNIT (₹)</label><input id="stockCost" type="number" min="0" step="0.01" placeholder="Optional"></div>
+<div class="field" style="display:flex;align-items:end"><button class="btn" style="width:100%" onclick="addStock()">Add stock</button></div>
+</div>
+</div>
+<div class="panel section-gap">
+<h3>Available inventory</h3>
+<p class="panel-sub">Exact product names are used when processing sales.</p>
+<div class="table-wrap">
+<table><thead><tr><th>Product</th><th>Available quantity</th><th>Unit cost</th><th>Status</th><th>Action</th></tr></thead><tbody id="stockTable"></tbody></table>
+</div>
+</div>
+<div class="panel section-gap">
+<h3>📈 Stock prediction</h3>
+<p class="panel-sub">Estimates are based on recent recorded sales and current inventory.</p>
+<div id="forecast" class="forecast"></div>
+</div>
+</section>
+
+<section class="page" id="page-udhaar">
+<div class="page-head">
+<div><h2>Customer Udhaar</h2><p>Track customer credit and repayments.</p></div>
+</div>
+<div class="panel">
+<h3>Add customer credit</h3>
+<div class="form-row">
+<div class="field"><label>CUSTOMER NAME</label><input id="creditName" placeholder="Customer name"></div>
+<div class="field"><label>MOBILE (OPTIONAL)</label><input id="creditMobile" maxlength="10" inputmode="numeric" placeholder="10-digit number" oninput="this.value=this.value.replace(/\D/g,'').slice(0,10)"></div>
+<div class="field"><label>AMOUNT (₹)</label><input id="creditAmount" type="number" min="1" placeholder="Amount"></div>
+<div class="field" style="display:flex;align-items:end"><button class="btn" style="width:100%" onclick="addCredit()">Add udhaar</button></div>
+</div>
+</div>
+<div class="panel section-gap">
+<h3>Customer records</h3>
+<div class="table-wrap">
+<table><thead><tr><th>Customer</th><th>Mobile</th><th>Amount due</th><th>Action</th></tr></thead><tbody id="creditTable"></tbody></table>
+</div>
+</div>
+</section>
+
+<section class="page" id="page-reports">
+<div class="page-head">
+<div><h2>Reports</h2><p>Understand your shop's sales and inventory at a glance.</p></div>
+<button class="btn light" onclick="exportCSV('sales')">↓ Export sales</button>
+</div>
+<div class="cards">
+<div class="stat"><div class="stat-top">All-time revenue</div><strong id="reportRevenue">₹0</strong></div>
+<div class="stat"><div class="stat-top">Transactions</div><strong id="reportTransactions">0</strong></div>
+<div class="stat"><div class="stat-top">Units sold</div><strong id="reportUnits">0</strong></div>
+<div class="stat"><div class="stat-top">Inventory units</div><strong id="reportInventory">0</strong></div>
+</div>
+<div class="grid2">
+<div class="panel">
+<h3>Daily sales</h3>
+<div class="table-wrap"><table><thead><tr><th>Date</th><th>Transactions</th><th>Revenue</th></tr></thead><tbody id="dailyReport"></tbody></table></div>
+</div>
+<div class="panel">
+<h3>Monthly sales</h3>
+<div class="table-wrap"><table><thead><tr><th>Month</th><th>Transactions</th><th>Revenue</th></tr></thead><tbody id="monthlyReport"></tbody></table></div>
+</div>
+</div>
+</section>
+</main>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
